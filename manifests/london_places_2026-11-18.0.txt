@@ -1,0 +1,1 @@
+s3://overturemaps-us-west-2/release/2026-11-18.0/theme=places/type=place/part-00007-fa22485f-2128-52ce-bbc1-4c0106410c3c-c000.zstd.parquet
