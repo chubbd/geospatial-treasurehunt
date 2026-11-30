@@ -1,0 +1,2 @@
+s3://overturemaps-us-west-2/release/2026-11-18.0/theme=buildings/type=building/part-00125-755aefe3-4dcb-550c-9903-e942c82ba151-c000.zstd.parquet
+s3://overturemaps-us-west-2/release/2026-11-18.0/theme=buildings/type=building/part-00126-c47ebd74-544d-5551-a1a0-d3fe19c527fa-c000.zstd.parquet

@@ -85,12 +85,12 @@ fetches, no DuckLake catalog, no version-coupling.
 ### Memory budget
 
 Greater London (bbox: W -0.510, S 51.286, E 0.334, N 51.692) contains the following
-measured row counts at release `2026-09-23.0`:
+measured row counts at release `2026-11-18.0`:
 
 | Table | Rows |
 |---|---|
-| `london.places` | 490,536 |
-| `london.buildings` | 1,978,306 |
+| `london.places` | 773,698 |
+| `london.buildings` | 1,991,674 |
 
 Browser memory usage has not been measured for this release. Full-file download
 buffers add to table memory, so native DuckDB success does not guarantee that
@@ -192,19 +192,21 @@ No build step. No server. No API keys needed.
 
 ## Overture Data Source
 
-The dashboard selects Overture release `2026-09-23.0`. Its source file inventory is
+The dashboard selects Overture release `2026-11-18.0`. Its source file inventory is
 stored in:
 
 ```
-manifests/london_places_2026-09-23.0.txt
-manifests/london_buildings_2026-09-23.0.txt
+manifests/london_places_2026-11-18.0.txt
+manifests/london_buildings_2026-11-18.0.txt
 ```
 
 At init time, `index.html` converts these S3 paths to HTTPS URLs and downloads each
 whole source object. The bbox filter reduces materialized rows, not download size.
-September's `names.primary` and `taxonomy.primary` fields are exposed as `name`
-and `category`; plotting coordinates use bbox midpoints. Original columns other
-than `sources` remain available.
+`names.primary` is exposed as `name`, and `taxonomy.primary` (falling back to
+`basic_category`) as `category`; plotting coordinates use bbox midpoints. Original
+columns other than `sources` remain available. The November release continues
+to use schema v2.0.0, but normalizes place country and region codes and phone
+numbers across sources.
 
 Upstream release files can expire. Manifests alone do not preserve their bytes;
 use the local freeze exporter below before the selected release is removed.
@@ -214,7 +216,7 @@ use the local freeze exporter below before the selected release is removed.
 Run the **Build London Parquet manifests (Overture)** workflow from Actions:
 
 1. Select the branch to update.
-2. Enter an available Overture release tag (e.g. `2026-09-23.0`).
+2. Enter an available Overture release tag (e.g. `2026-11-18.0`).
 3. Update `OVERTURE_RELEASE` in `index.html` to the new tag.
 
 ### Freezing London Parquets locally
@@ -246,7 +248,7 @@ geometry must be checked with the browser's DuckDB-Wasm version before deploymen
 ### Freezing with GitHub Actions
 
 Run **Actions → Freeze London Parquets → Run workflow**, select the branch
-containing the script and manifests, and enter `2026-09-23.0` (or another available
+containing the script and manifests, and enter `2026-11-18.0` (or another available
 release with committed manifests). The workflow runs the same local exporter;
 it does not require a separate Linux machine.
 
