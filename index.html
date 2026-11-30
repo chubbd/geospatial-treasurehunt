@@ -554,7 +554,7 @@ LIMIT 10;
   const LONDON = { west: -0.510, south: 51.286, east: 0.334, north: 51.692 };
 
   // Overture release tag — used to construct S3 paths directly from the Overture public bucket.
-  const OVERTURE_RELEASE = "2026-09-23.0";
+  const OVERTURE_RELEASE = "2026-11-18.0";
   // S3 paths for each Overture theme (public bucket, us-west-2).
 
 
@@ -890,7 +890,7 @@ LIMIT 20;`;
     const lonExpr = `(bbox.xmin + bbox.xmax) / 2.0`;
     const latExpr = `(bbox.ymin + bbox.ymax) / 2.0`;
   
-    // September uses taxonomy.primary rather than categories.primary.
+    // Overture schema v2 uses taxonomy.primary rather than categories.primary.
     const placesSelect = (localName) => `
       SELECT
         * EXCLUDE (sources),
